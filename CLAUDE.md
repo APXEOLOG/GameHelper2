@@ -42,6 +42,7 @@ To author a plugin, copy `Plugins/SamplePluginTemplate/Changeme`. A plugin is ex
 - `PManager` loads each plugin into its **own collectible `AssemblyLoadContext`** so it can be hot-unloaded (DEBUG builds support reload; unload runs repeated GC to release the ALC).
 - The plugin DLL filename **must match its directory name** (`PluginName*.dll` in `Plugins\PluginName\`), or it won't be discovered.
 - `DrawUI` is called every frame for enabled plugins via the `OnRender` coroutine (wrapped in profiling + try/catch). Read game data through `Core.*`.
+- **Inspecting live data:** the `Inspector` plugin answers read-only queries (UI tree search, object dumps, entities, memory) over a current-user named pipe, with an MCP bridge for agents. Use it to find UI paths and field values before writing plugin code. See `Plugins/Inspector/README.md`.
 
 ## Localization
 
